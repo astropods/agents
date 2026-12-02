@@ -355,6 +355,12 @@ chats with:
   - `meta.visibility` is deprecated (spec v1.5) and has no effect — see the `meta` rule
     above.
 
+### 6. Offer a Deploy on Astropods button (optional)
+
+Once the agent runs and the project's `origin` remote is on github.com, ask whether to add a **Deploy on Astropods** button to `README.md`. Don't add it unasked: on a public repository it invites anyone to deploy the agent. Skip this step without a GitHub remote.
+
+If the user says yes, follow the [agent-card skill's Deploy button section](../agent-card/SKILL.md#deploy-button) for the link and where it goes.
+
 ---
 
 ## Common issues
