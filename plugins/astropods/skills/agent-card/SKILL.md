@@ -71,6 +71,8 @@ You can add a **Deploy on Astropods** button near the top of a project's `README
 - **Which blueprint it deploys.** When a public blueprint is connected to this repository and path (in Astropods, the blueprint's **Settings > Source**) and has a successful build, visitors deploy that blueprint. Otherwise each visitor connects or forks the repository and builds it in their own account first. A blueprint published only with `ast blueprint push` is not found by repository.
 - **Use the exact raw SVG URL shown above.** It renders the current button artwork without requiring future README edits.
 
+Full reference: [Share a deploy link](https://docs.astropods.com/deploy-button.md).
+
 ## Notes
 
 - If an `AGENT.md` already exists, update it rather than overwriting, preserving any existing body content the author wrote.
