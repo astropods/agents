@@ -73,9 +73,9 @@ Pitfalls:
   `dev.interfaces.frontend.port`.
 - `interfaces:` MUST be nested under `agent:`. Top-level placement is
   silently ignored.
-- `spec` must be `blueprint/v1`. **The validator does not enforce this value** (any
-  non-empty string passes `ast spec validate`, though omitting `spec` entirely is
-  caught), so a wrong value here is a silent defect — check it by eye. RFC-1 §2 is
+- `spec` must be `blueprint/v1`. `ast` warns on any other value (for example,
+  `ast spec validate` prints the warning), and a future release of `ast` will
+  reject it. Omitting `spec` entirely is an error. RFC-1 §2 is
   authoritative for this value regardless of what an older cached copy of the JSON
   schema says. Same rule, same wording in
   [`migrate-to-astropods`](../migrate-to-astropods/SKILL.md) §2
