@@ -31,7 +31,8 @@ on Bun using Mastra for the agent framework.
 
 ## 2. astropods.yml essentials
 
-Validate every change with `ast spec validate`. The full schema lives at
+Validate every change with `ast spec validate`, and fix any warning it prints.
+A warning does not fail the command. The full schema lives at
 <https://astropods.com/schema/package.json>.
 
 ```yaml
@@ -73,9 +74,7 @@ Pitfalls:
   `dev.interfaces.frontend.port`.
 - `interfaces:` MUST be nested under `agent:`. Top-level placement is
   silently ignored.
-- `spec` must be `blueprint/v1`. `ast` warns on any other value (for example,
-  `ast spec validate` prints the warning), and a future release of `ast` will
-  reject it. Omitting `spec` entirely is an error. RFC-1 §2 is
+- `spec` must be `blueprint/v1`. Omitting `spec` entirely is an error. RFC-1 §2 is
   authoritative for this value regardless of what an older cached copy of the JSON
   schema says. Same rule, same wording in
   [`migrate-to-astropods`](../migrate-to-astropods/SKILL.md) §2
