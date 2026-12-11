@@ -92,9 +92,7 @@ dev:
 
 **Rules** — the CLI is BETA and the schema shifts between minor versions, so treat `ast spec validate` as the source of truth over anything written here. Re-verified on CLI 0.15.10.
 
-- `spec` must be `blueprint/v1`. **The validator does not enforce this value** (any
-  non-empty string passes `ast spec validate`, though omitting `spec` entirely is
-  caught), so a wrong value here is a silent defect — check it by eye. RFC-1 §2 is
+- `spec` must be `blueprint/v1`. Omitting `spec` entirely is an error. RFC-1 §2 is
   authoritative for this value regardless of what an older cached copy of the JSON
   schema says. Same rule, same wording in
   [`build-astropods-agent`](../build-astropods-agent/SKILL.md) §2
@@ -319,7 +317,8 @@ Known gaps or constraints.
 ### 5. Verify
 
 First validate the spec — this catches schema mistakes (invalid `display-as`,
-malformed `inputs`, etc.) before any containers build. Re-run it after every
+malformed `inputs`, etc.) before any containers build. Fix any warning it
+prints too, since a warning does not fail the command. Re-run it after every
 `ast upgrade`; the CLI is BETA and the schema shifts between minor versions.
 
 ```bash
