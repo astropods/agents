@@ -25,9 +25,10 @@ Create or update the `AGENT.md` for the current Astropods agent project, conform
 
 ## Constraints
 
-- `description`: single sentence or short phrase, under 200 characters
-- `tags`: lowercase, letters/numbers/hyphens only
-- `capabilities`: verb phrases under 100 characters each
+- `description`: single sentence or short phrase, 200 characters or fewer
+- `tags`: lowercase, letters/numbers/hyphens only, 10 at most
+- `capabilities`: verb phrases, 100 characters or fewer each
+- **These limits are hard.** `ast push` cuts a longer `description` or capability at the limit, often mid-word, and keeps only the first 10 tags. It warns (for example `AGENT.md: capabilities[0]: truncated to 100 characters`) but still pushes. Nothing checks `AGENT.md` before `ast push`, so count the characters in each of these fields before you finish, and shorten any entry over its limit.
 - `integrations`: use known integration display names from the spec (e.g. GitHub, Slack, Jira) where applicable; arbitrary strings are allowed for unknowns
 - `repository`: populate from the git remote URL. Use `github:org/repo` string shorthand when the agent is at the repo root. Use the object form (`type`, `url`, `directory`) when the agent lives in a subdirectory of the repo (e.g. a monorepo). Derive the subdirectory path relative to the repo root. Omit the field entirely if no git remote is configured.
 - `authors`: omit entirely if you don't know who to credit. Include `account` on an entry only if the author's Astropods platform handle is known (this can be found using the Astropods CLI `ast whoami`).
