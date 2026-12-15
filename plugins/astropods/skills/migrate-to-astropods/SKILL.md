@@ -358,7 +358,7 @@ chats with:
 
 Once the user has pushed the agent with `ast push` and the project's `origin` remote is on github.com, ask whether to connect the repository to the blueprint. Don't connect it unasked: it adds a push webhook to the repository, and every push to the branch then builds a new version.
 
-If the user says yes, run `ast blueprint connect` in the directory that holds `astropods.yml`. The branch must be on GitHub first. The first run may open a browser so the user can authorize GitHub.
+If the user says yes, run `ast blueprint connect` in the directory that holds `astropods.yml`. The branch must be on GitHub first. If GitHub isn't authorized for the account yet, the command opens a browser and waits up to 5 minutes for the user to finish, which can outlast a shell timeout. With `--non-interactive`, it prints the authorization link and exits instead: give the user the link, then run the command again.
 
 ### 7. Offer a Deploy on Astropods button (optional)
 
