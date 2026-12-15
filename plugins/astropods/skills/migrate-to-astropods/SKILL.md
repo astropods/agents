@@ -354,7 +354,13 @@ chats with:
   - `meta.visibility` is deprecated (spec v1.5) and has no effect — see the `meta` rule
     above.
 
-### 6. Offer a Deploy on Astropods button (optional)
+### 6. Offer to build on every push (optional)
+
+Once the user has pushed the agent with `ast push` and the project's `origin` remote is on github.com, ask whether to connect the repository to the blueprint. Don't connect it unasked: it adds a push webhook to the repository, and every push to the branch then builds a new version.
+
+If the user says yes, run `ast blueprint connect` in the directory that holds `astropods.yml`. The branch must be on GitHub first. The first run may open a browser so the user can authorize GitHub.
+
+### 7. Offer a Deploy on Astropods button (optional)
 
 Once the agent runs and the project's `origin` remote is on github.com, ask whether to add a **Deploy on Astropods** button to `README.md`. Don't add it unasked: on a public repository it invites anyone to deploy the agent. Skip this step without a GitHub remote.
 
