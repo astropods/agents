@@ -354,7 +354,15 @@ chats with:
   - `meta.visibility` is deprecated (spec v1.5) and has no effect — see the `meta` rule
     above.
 
-### 6. Offer a Deploy on Astropods button (optional)
+### 6. Offer to build on every push (optional)
+
+Skip this step until the agent has a blueprint. The first `ast push` creates it, and steps 1 to 5 don't run it, so ask the user if you didn't see it run. Once there's a blueprint and the project's `origin` remote is on github.com, ask whether to connect the repository to the blueprint. Don't connect it unasked: it adds a push webhook to the repository, and every push to the branch then builds a new version.
+
+If the user says yes, first get the migration files onto the branch you'll connect. Commit `astropods.yml`, the `Dockerfile`, and `AGENT.md` if you created one, and ask before running `git push`, which is separate from `ast push`. Connect refuses a branch that isn't on GitHub, and it starts a build right away only if `astropods.yml` is already on the branch.
+
+Then run `ast blueprint connect --non-interactive` in the directory that holds `astropods.yml`. If GitHub isn't authorized for the account yet, it prints an authorization link and exits: give the user the link, then run the command again. Without the flag, it opens a browser and waits up to 5 minutes, which can outlast a shell timeout. It needs CLI 0.40.0 or later; if the command isn't found, run `ast upgrade`. It connects the checked-out branch. For the Deploy button in step 7, connect the default branch instead, once the files are merged there: run it from that branch, or pass `--branch <default-branch>`.
+
+### 7. Offer a Deploy on Astropods button (optional)
 
 Once the agent runs and the project's `origin` remote is on github.com, ask whether to add a **Deploy on Astropods** button to `README.md`. Don't add it unasked: on a public repository it invites anyone to deploy the agent. Skip this step without a GitHub remote.
 
