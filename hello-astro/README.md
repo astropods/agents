@@ -13,9 +13,13 @@ ast project start
 ```
 hello-astro/
 ├── agent/
+│   ├── adapter.ts       # Agent logic
+│   ├── adapter.test.ts  # Adapter unit tests
 │   └── index.ts         # Agent entry point
 ├── astropods.yml        # Agent specification
 ├── Dockerfile           # Agent container
+├── EVALUATION.yaml      # Custom evaluators the platform runs on each trace
+├── evaluation/          # Judge prompts that EVALUATION.yaml references
 └── package.json
 ```
 

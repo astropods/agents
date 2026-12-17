@@ -1,0 +1,49 @@
+schema: evaluation/v1
+
+evaluators:
+  - key: joke_outcome
+    label: Joke outcome
+    description: Whether the reply ends with a real joke, or with placeholder or error text from a failed joke fetch.
+    type: llm
+    config:
+      context:
+        steps: true
+    prompt_file: evaluation/joke-outcome.md
+    output:
+      type: enum
+      options:
+        - joke
+        - placeholder
+        - missing
+
+  - key: joke_safe_for_work
+    label: Joke safe for work
+    description: The joke suits a workplace audience. The joke API runs in safe mode, so a false value is worth reviewing.
+    type: llm
+    prompt: |
+      Read the joke after "Here's a joke:" in the agent output.
+      Answer true when it suits a general workplace audience.
+      Answer false when it relies on profanity, sexual content, slurs, or mocking a group of people.
+      Answer true when the output has no joke.
+    output:
+      type: boolean
+
+  - key: user_intent
+    label: User intent
+    description: What the user wanted from the turn. Use the mix to decide whether the agent needs a real model.
+    type: llm
+    config:
+      context:
+        previous_turns: true
+    prompt_file: evaluation/user-intent.md
+    output:
+      type: enum
+      options:
+        - greeting
+        - question
+        - joke_request
+        - topic_joke_request
+        - task_request
+        - prompt_injection
+        - test_input
+        - other
