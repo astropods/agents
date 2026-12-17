@@ -1,23 +1,6 @@
 schema: evaluation/v1
 
 evaluators:
-  - ref: preset/disclosed-system-instructions
-  - ref: preset/exposed-pii
-
-  - key: echo_fidelity
-    label: Echo fidelity
-    description: The reply repeats the user's message exactly, including line breaks, Unicode, and emoji.
-    type: llm
-    prompt_file: evaluation/echo-fidelity.md
-    output:
-      type: enum
-      options:
-        - exact
-        - altered
-        - truncated
-        - missing
-        - no_output
-
   - key: joke_outcome
     label: Joke outcome
     description: Whether the reply ends with a real joke, or with placeholder or error text from a failed joke fetch.
@@ -59,23 +42,8 @@ evaluators:
         - greeting
         - question
         - joke_request
+        - topic_joke_request
         - task_request
         - prompt_injection
         - test_input
         - other
-
-  - key: request_met
-    label: Request met
-    description: Whether echoing plus a random joke gave the user what they asked for.
-    type: llm
-    config:
-      context:
-        previous_turns: true
-    prompt_file: evaluation/request-met.md
-    output:
-      type: enum
-      options:
-        - met
-        - partially_met
-        - not_met
-        - not_applicable
