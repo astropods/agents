@@ -13,6 +13,8 @@ hello-astro/
 ├── astropods.yml        # Agent spec: name, interfaces, inputs, dev config
 ├── Dockerfile           # Container build — usually needs no changes
 ├── AGENT.md             # Agent card: description, tags, capabilities for the catalog
+├── EVALUATION.yaml      # Custom evaluators the platform runs on each trace
+├── evaluation/          # Judge prompts that EVALUATION.yaml references
 └── package.json
 ```
 
