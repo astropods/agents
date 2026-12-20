@@ -1,4 +1,5 @@
 ---
+name: migrate-to-astropods
 description: Port a net-new project to the Astropods platform by adding astropods.yml, Dockerfile, and AGENT.md. No agent logic is modified.
 ---
 
