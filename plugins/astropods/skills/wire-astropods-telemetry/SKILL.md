@@ -1,4 +1,5 @@
 ---
+name: wire-astropods-telemetry
 description: Wire up an Astropods adapter on an existing agent so the platform can record OpenTelemetry traces and metrics from runs.
 ---
 

@@ -1,4 +1,5 @@
 ---
+name: agent-card
 description: Create or update the AGENT.md for the current Astropods agent project.
 ---
 
